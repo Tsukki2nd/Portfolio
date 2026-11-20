@@ -44,7 +44,7 @@ export const site = {
   headlineStart: "Engineering solutions for daily operational ",
   headlineHighlight: "friction.",
   intro:
-    "an IT Specialist who keeps daily operations running smoothly and builds custom workflows for fast-moving teams. Unlike standard tech support, I bridge hands-on infrastructure management with practical code to automate repetitive busywork away.",
+    "I am an IT Specialist who keeps daily operations running smoothly and builds custom workflows for fast-moving teams. Unlike standard tech support, I bridge hands-on infrastructure management with practical code to automate repetitive busywork away.",
 
   stack: ["Next.js", "TypeScript", "Chrome Extensions API", "n8n", "Google Apps Script"],
 
@@ -125,17 +125,17 @@ export const experience: ExperienceItem[] = [
     images: [{ caption: "[Main image]" }, { caption: "[Image 2]" }],
   },
   {
-    company: "Project With Linet",
-    role: "[Freelance or contract work]",
-    dates: "[Start] to [End]",
+    company: "Housekeeping Aid",
+    role: "Web Developer and UI/UX Designer",
+    dates: "July 2025 - October 2025",
     type: "Freelance",
-    summary: "[Two or three sentences about this work.]",
+    summary: "A progression-based learning module app featuring interactive mini-games and assessments required to unlock subsequent lessons.",
     bullets: [
-      "Academic System Administration: Managed network access controls and security policies via Omada, alongside technical operations and data flow for the Registrar, Student, and Applicant modules.",
-      "Network Management: Maintained core network infrastructure to ensure secure, uninterrupted connectivity.",
-      ""
+      "Gamified Learning",
+      "Progression System",
+      "Interactive Quizzes with timer"
     ],
-    tags: ["[Tool or skill]"],
+    tags: ["Android SDK", "Java", "XML", "SQLite", "Firebase"],
     images: [{ caption: "[Main image]" }, { caption: "[Image 2]" }],
   },
   {
@@ -154,7 +154,7 @@ export const experience: ExperienceItem[] = [
   },
   {
     company: "Eulogio 'Amang' Rodriguez Institute of Sciene and Technology - Cavite Campus",
-    role: "Bachelor of Science in Information Technologuy",
+    role: "Bachelor of Science in Information Technology",
     dates: "October 2020 - August 2024",
     type: "Education",
     summary: "A progressive student leader who gained executive governance and strategic leadership experience as a member of the Board of Trustees.",

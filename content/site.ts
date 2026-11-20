@@ -157,7 +157,7 @@ export const experience: ExperienceItem[] = [
     role: "Bachelor of Science in Information Technologuy",
     dates: "October 2020 - August 2024",
     type: "Education",
-    summary: "[One or two sentences about your studies.]",
+    summary: "A progressive student leader who gained executive governance and strategic leadership experience as a member of the Board of Trustees.",
     bullets: [
       "Outstanding Student Leader of the Year(2024",
       "Service Awardee (2024)",

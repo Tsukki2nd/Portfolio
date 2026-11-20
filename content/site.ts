@@ -109,7 +109,7 @@ export const experience: ExperienceItem[] = [
   { src: "/images/cons1.jpg", caption: "Office Layout" },
   { src: "/images/cons2.jpg", caption: "Network Infrastructure set up" },
   { src: "/images/cons3.jpg", caption: "Cubicle Settings" },
-],
+], },
   {
     company: "Aclan Group of Companies",
     role: "Graphic Artist",

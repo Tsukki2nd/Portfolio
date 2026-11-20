@@ -172,5 +172,5 @@ export const experience: ExperienceItem[] = [
 export const about = {
   bio: "Highly capable IT Administrator specializing in multi-branch network infrastructure, end-to-end IT support, and enterprise system administration. Proven ability to secure networks, enforce access controls, and leverage expertise in OS deployment, database management, and remote troubleshooting to maximize system reliability and minimize downtime.",
   skills: ["Network Management & Security", "Storage & Data Protection", "Facility & IT Buildouts", "Academic & Enterprise Systems", "Technical Support", "Browser Extension Development", "Web & App Development", "Scripting & Cloud Integration"],
-  photo: undefined as string | undefined, // e.g. "/images/me.jpg"
+  photo: "/images/jrdt.JPG",
 };

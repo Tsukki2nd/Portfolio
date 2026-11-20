@@ -18,7 +18,7 @@ export default function ExperiencePage() {
           Where I&apos;ve been, and what I made <span className="accent">there.</span>
         </h1>
         <p className="lead">
-          [One or two sentences summarizing your career so far and the kind of work you want more of.]
+          From leading creative and multi-brand digital operations to serving as the sole IT Administrator across two branches, my career has been defined by turning complex operational friction into smooth, reliable systems. Now, I’m looking to do more high-impact software and workflow engineering—building custom tools and web apps through vibe coding and automated pipelines that solve everyday bottlenecks at scale.
         </p>
       </section>
 
@@ -28,7 +28,7 @@ export default function ExperiencePage() {
         <h2 className="h2">Want the full story? Let&apos;s talk.</h2>
         <div className="row">
           <a href={site.resumeUrl} className="btn btn-accent btn-lg">
-            Download résumé
+            Download resume
           </a>
           <Link href="/#contact" className="btn btn-outline btn-lg">
             Get in touch

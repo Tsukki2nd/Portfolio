@@ -105,8 +105,11 @@ export const experience: ExperienceItem[] = [
       "I built custom automation scripts and Chrome extensions that streamline staff workflows and eliminate repetitive manual tasks."
     ],
     tags: ["Network Infrastructure", "ipTIME NAS & Backup Systems", "Access Control & Auditing", "IT Buildouts", "System Administration"],
-    images: ["/images/cons1.jpg", "/images/cons2.jpg", "/images/cons3.jpg"],
-  },
+    images: [
+  { src: "/images/cons1.jpg", caption: "Office Layout" },
+  { src: "/images/cons2.jpg", caption: "Network Infrastructure set up" },
+  { src: "/images/cons3.jpg", caption: "Cubicle Settings" },
+],
   {
     company: "Aclan Group of Companies",
     role: "Graphic Artist",

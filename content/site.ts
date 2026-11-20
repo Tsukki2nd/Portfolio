@@ -9,7 +9,7 @@
 // ============================================================
 
 export type Img = {
-  src?: "/images/cons1.jpg", "/images/cons2.jpg", "/images/cons3.jpg",
+  src?: string;      // short description for screen readers
   alt?: string;      // short description for screen readers
   caption?: string;  // text shown under the image in Gallery view
 };

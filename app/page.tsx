@@ -41,14 +41,6 @@ export default function Home() {
                   Get in touch
                 </Link>
               </div>
-              <div className="row stack" data-reveal style={d(4)}>
-                <span className="eyebrow muted">Stack</span>
-                {site.stack.map((s, i) => (
-                  <span key={i} className="tag">
-                    {s}
-                  </span>
-                ))}
-              </div>
             </div>
           </div>
           <div id="badge-slot" className="badge-slot" />

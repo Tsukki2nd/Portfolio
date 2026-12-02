@@ -41,13 +41,16 @@ export default function Badge({ name, title, city, email, photo, available }: Pr
     const pointer = { x: 0, y: 0 };
     let raf = 0;
     let visible = true;
-    let calm = 0;
     let flipped = false;
     const start = { x: 0, y: 0, t: 0 };
 
-    const layout = () => {
+    let lastKey = "";
+    const layout = (force = false) => {
       const s = stage.getBoundingClientRect();
       const r = slotEl.getBoundingClientRect();
+      const key = [s.width, s.height, r.left - s.left, r.top - s.top].map((n) => Math.round(n / 3)).join(",");
+      if (!force && key === lastKey && pts.length) return;
+      lastKey = key;
       W = s.width;
       H = s.height;
       const ax = r.left - s.left + r.width / 2;
@@ -62,13 +65,16 @@ export default function Badge({ name, title, city, email, photo, available }: Pr
       flipped = false;
       svg.setAttribute("width", String(W));
       svg.setAttribute("height", String(H));
-      calm = 0;
       render();
       wake();
     };
 
     const render = () => {
       const P = pts[N];
+      if (!Number.isFinite(P.x) || !Number.isFinite(P.y) || !Number.isFinite(Q.x) || !Number.isFinite(Q.y)) {
+        layout(true);
+        return;
+      }
       const rot = -Math.atan2(Q.x - P.x, Q.y - P.y);
       card.style.transform = `translate3d(${P.x}px,${P.y}px,0) rotate(${rot}rad) scale(${sc})`;
       flip.style.transform = `rotateY(${spin}rad)`;
@@ -98,8 +104,8 @@ export default function Badge({ name, title, city, email, photo, available }: Pr
       const moving = pts.slice(1).concat(Q);
       let energy = 0;
       for (const p of moving) {
-        const vx = (p.x - p.px) * 0.985;
-        const vy = (p.y - p.py) * 0.985;
+        const vx = (p.x - p.px) * 0.975;
+        const vy = (p.y - p.py) * 0.975;
         energy += Math.abs(vx) + Math.abs(vy);
         p.px = p.x;
         p.py = p.y;
@@ -139,13 +145,11 @@ export default function Badge({ name, title, city, email, photo, available }: Pr
     const loop = () => {
       raf = 0;
       if (!visible) return;
-      const e = step();
-      calm = e < 0.05 && !drag ? calm + 1 : 0;
-      if (calm < 90) raf = requestAnimationFrame(loop);
+      step();
+      raf = requestAnimationFrame(loop);
     };
     function wake() {
       if (reduce || raf || !visible) return;
-      calm = 0;
       raf = requestAnimationFrame(loop);
     }
 
@@ -170,10 +174,17 @@ export default function Badge({ name, title, city, email, photo, available }: Pr
       wake();
     };
     const move = (e: PointerEvent) => {
-      if (drag) local(e);
+      if (!drag) return;
+      if (e.buttons === 0 && e.pointerType === "mouse") {
+        up(e);
+        return;
+      }
+      local(e);
     };
     const up = (e: PointerEvent) => {
-      const isClick = Math.hypot(e.clientX - start.x, e.clientY - start.y) < 6 && performance.now() - start.t < 500;
+      if (!reduce && !drag) return; // already released
+      if (reduce && e.type !== "pointerup") return;
+      const isClick = e.type === "pointerup" && Math.hypot(e.clientX - start.x, e.clientY - start.y) < 6 && performance.now() - start.t < 500;
       drag = null;
       card.classList.remove("dragging");
       if (isClick) {
@@ -190,11 +201,20 @@ export default function Badge({ name, title, city, email, photo, available }: Pr
     card.addEventListener("pointermove", move);
     card.addEventListener("pointerup", up);
     card.addEventListener("pointercancel", up);
-    const ro = new ResizeObserver(layout);
+    card.addEventListener("lostpointercapture", up);
+    const release = () => {
+      if (drag) {
+        drag = null;
+        card.classList.remove("dragging");
+      }
+    };
+    window.addEventListener("pointerup", release);
+    window.addEventListener("blur", release);
+    const ro = new ResizeObserver(() => layout());
     ro.observe(stage);
     ro.observe(slotEl);
     const io = new IntersectionObserver((es) => {
-      visible = es[0].isIntersecting;
+      visible = es[es.length - 1].isIntersecting;
       if (visible) wake();
     });
     io.observe(stage);
@@ -206,6 +226,9 @@ export default function Badge({ name, title, city, email, photo, available }: Pr
       card.removeEventListener("pointermove", move);
       card.removeEventListener("pointerup", up);
       card.removeEventListener("pointercancel", up);
+      card.removeEventListener("lostpointercapture", up);
+      window.removeEventListener("pointerup", release);
+      window.removeEventListener("blur", release);
       ro.disconnect();
       io.disconnect();
     };

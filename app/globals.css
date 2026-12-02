@@ -223,7 +223,15 @@ a.card:hover { transform: translateY(-3px); border-color: var(--line-strong); }
 @media (max-width: 640px) {
   .container { padding: 0 20px; }
   .section { padding-top: 64px; padding-bottom: 64px; }
-  .hero { padding-top: 130px; padding-bottom: 72px; gap: 24px; }
+  .nav-wrap { position: static; }
+  .nav { gap: 8px; padding-top: 10px; padding-bottom: 10px; }
+  .brand { font-size: 17px; min-height: 40px; }
+  .nav-actions .btn { display: none; }
+  .pill-nav { padding: 4px; }
+  .pill { flex: 1; justify-content: center; min-height: 40px; padding: 0 8px; font-size: 13px; }
+  .hero-bleed { margin-top: 0; }
+  .hero { padding-top: 40px; padding-bottom: 64px; gap: 8px; }
+  .badge-slot { height: 400px; }
   .lead { font-size: 18px; }
   .exp-detail { padding: 20px; border-radius: 24px; }
   .exp-list { flex-direction: row; overflow-x: auto; max-width: none; flex: 1 1 100%; padding-bottom: 8px; }

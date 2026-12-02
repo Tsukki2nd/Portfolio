@@ -32,6 +32,7 @@ export default function Badge({ name, title, city, email, photo, available }: Pr
     let H = 0;
     let L = 20;
     let stick = 480;
+    let sc = 1;
     let pts: V[] = [];
     let Q: V = mk(0, 0);
     let spin = 0;
@@ -52,9 +53,10 @@ export default function Badge({ name, title, city, email, photo, available }: Pr
       const ax = r.left - s.left + r.width / 2;
       const restY = r.top - s.top + 36;
       L = Math.max(10, restY / N);
-      stick = flip.offsetHeight + 12;
+      sc = W < 640 ? 0.72 : 1; // smaller card on phones
+      stick = (flip.offsetHeight + 12) * sc;
       pts = Array.from({ length: N + 1 }, (_, i) => mk(ax, i * L));
-      Q = mk(ax + (reduce ? 0 : 70), restY + stick); // starts off to one side, so it swings in
+      Q = mk(ax + (reduce ? 0 : 70 * sc), restY + stick); // starts off to one side, so it swings in
       spin = 0;
       spinV = 0;
       flipped = false;
@@ -68,7 +70,7 @@ export default function Badge({ name, title, city, email, photo, available }: Pr
     const render = () => {
       const P = pts[N];
       const rot = -Math.atan2(Q.x - P.x, Q.y - P.y);
-      card.style.transform = `translate3d(${P.x}px,${P.y}px,0) rotate(${rot}rad)`;
+      card.style.transform = `translate3d(${P.x}px,${P.y}px,0) rotate(${rot}rad) scale(${sc})`;
       flip.style.transform = `rotateY(${spin}rad)`;
       let d = `M${pts[0].x},${pts[0].y}`;
       for (let i = 1; i < N; i++) {

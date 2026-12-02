@@ -64,6 +64,13 @@ export const site = {
 // PROJECTS: copy one { ... } block to add a project. Delete a block to remove it.
 // The filter buttons on the Projects page are made from the "category" words you use.
 // The first 3 projects also appear on the home page.
+// The three numbers shown under the hero. Change the numbers and labels freely.
+export const stats = [
+  { value: 2, suffix: "", label: "Branches supported as the sole IT administrator" },
+  { value: 12, suffix: "", label: "Company brands handled for social and design" },
+  { value: 2, suffix: "", label: "Chrome extensions built to automate daily work" },
+];
+
 export const projects: Project[] = [
   {
     title: "Talkstation Class Hub",

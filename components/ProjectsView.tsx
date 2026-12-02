@@ -28,8 +28,8 @@ export default function ProjectsView({ items }: { items: Project[] }) {
 
       <section className="container proj-wrap">
         <div className="proj-grid">
-          {shown.map((p) => (
-            <article key={p.title} className="pcard">
+          {shown.map((p, i) => (
+            <article key={p.title} className="pcard" data-reveal style={{ "--d": i % 3 } as React.CSSProperties}>
               <div className="pcard-media">
                 <ImageSlot src={p.image} alt={p.image ? p.title : ""} label="Add a cover image" />
                 <span className="pcard-chip">{p.category}</span>

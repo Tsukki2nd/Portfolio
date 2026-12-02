@@ -58,3 +58,10 @@ Vercel project > Settings > Domains > add your domain and follow the DNS steps.
 - Hero background: `components/NetworkBackground.tsx` (follows `--accent-ink` in `app/globals.css`).
 - ID badge: `components/Badge.tsx` (uses `about.photo` from `content/site.ts`).
 - All text and images are still edited in `content/site.ts`.
+
+## Update: redesign
+- Progress line at the top: `components/ScrollFX.tsx` (also handles scroll-reveal and parallax).
+- Moving background across the whole site: `components/PageBackground.tsx` + `NetworkBackground.tsx`.
+- Glass cards and the crystal badge: the "REDESIGN LAYER" section at the end of `app/globals.css`.
+- Numbers under the hero: `stats` in `content/site.ts`.
+- To animate any element on scroll, add `data-reveal` to it. Add `style={{"--d": 1}}` to delay it.

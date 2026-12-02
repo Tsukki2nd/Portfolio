@@ -72,6 +72,7 @@ export default function Badge({ name, title, city, email, photo, available }: Pr
       const rot = -Math.atan2(Q.x - P.x, Q.y - P.y);
       card.style.transform = `translate3d(${P.x}px,${P.y}px,0) rotate(${rot}rad) scale(${sc})`;
       flip.style.transform = `rotateY(${spin}rad)`;
+      card.style.setProperty("--sx", `${(50 - rot * 170).toFixed(1)}%`);
       let d = `M${pts[0].x},${pts[0].y}`;
       for (let i = 1; i < N; i++) {
         const mx = (pts[i].x + pts[i + 1].x) / 2;
@@ -215,8 +216,8 @@ export default function Badge({ name, title, city, email, photo, available }: Pr
   return (
     <div className="badge-stage" ref={stageRef} aria-hidden="true">
       <svg className="rope" width="10" height="10">
-        <path className="rope-d" fill="none" stroke="#2a4a33" strokeWidth="34" />
-        <path className="rope-d" fill="none" stroke="#0a1810" strokeWidth="30" />
+        <path className="rope-d" fill="none" stroke="rgba(190,255,215,0.35)" strokeWidth="34" />
+        <path className="rope-d" fill="none" stroke="rgba(8,32,18,0.82)" strokeWidth="30" />
         <path id="rope-text-path" className="rope-d" fill="none" stroke="none" />
         <text className="rope-text" dominantBaseline="central">
           <textPath href="#rope-text-path" startOffset="14">

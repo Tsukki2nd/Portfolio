@@ -1,9 +1,14 @@
 import Link from "next/link";
 import ImageSlot from "@/components/ImageSlot";
 import CopyEmail from "@/components/CopyEmail";
-import NetworkBackground from "@/components/NetworkBackground";
 import Badge from "@/components/Badge";
-import { site, projects, experience, about } from "@/content/site";
+import Marquee from "@/components/Marquee";
+import Counter from "@/components/Counter";
+import Tilt from "@/components/Tilt";
+import Timeline from "@/components/Timeline";
+import { site, projects, experience, about, stats } from "@/content/site";
+
+const d = (n: number) => ({ "--d": n }) as React.CSSProperties;
 
 export default function Home() {
   return (
@@ -12,35 +17,38 @@ export default function Home() {
 
       {/* HERO */}
       <div className="hero-bleed">
-        <NetworkBackground />
         <div className="hero-fade" aria-hidden="true" />
         <section className="container hero">
-          <div className="hero-text">
-            {site.available && (
-              <div className="status">
-                <span className="status-dot" />
-                {site.availableText}
+          <div data-parallax="-0.07">
+            <div className="hero-text">
+              {site.available && (
+                <div className="status" data-reveal style={d(0)}>
+                  <span className="status-dot" />
+                  {site.availableText}
+                </div>
+              )}
+              <h1 className="display" data-reveal style={d(1)}>
+                {site.headlineStart} <span className="accent shimmer">{site.headlineHighlight}</span>
+              </h1>
+              <p className="lead" data-reveal style={d(2)}>
+                {site.intro}
+              </p>
+              <div className="row" data-reveal style={d(3)}>
+                <Link href="/projects" className="btn btn-accent btn-lg">
+                  View projects →
+                </Link>
+                <Link href="/#contact" className="btn btn-outline btn-lg">
+                  Get in touch
+                </Link>
               </div>
-            )}
-            <h1 className="display">
-              {site.headlineStart} <span className="accent">{site.headlineHighlight}</span>
-            </h1>
-            <p className="lead">{site.intro}</p>
-            <div className="row">
-              <Link href="/projects" className="btn btn-accent btn-lg">
-                View projects →
-              </Link>
-              <Link href="/#contact" className="btn btn-outline btn-lg">
-                Get in touch
-              </Link>
-            </div>
-            <div className="row stack">
-              <span className="eyebrow muted">Stack</span>
-              {site.stack.map((s, i) => (
-                <span key={i} className="tag">
-                  {s}
-                </span>
-              ))}
+              <div className="row stack" data-reveal style={d(4)}>
+                <span className="eyebrow muted">Stack</span>
+                {site.stack.map((s, i) => (
+                  <span key={i} className="tag">
+                    {s}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
           <div id="badge-slot" className="badge-slot" />
@@ -48,9 +56,25 @@ export default function Home() {
         <Badge name={site.name} title={site.title} city={site.city} email={site.email} photo={about.photo} available={site.available} />
       </div>
 
+      <Marquee items={Array.from(new Set([...site.stack, ...about.skills]))} />
+
+      {/* NUMBERS */}
+      <section className="container stats-sec">
+        <div className="stats">
+          {stats.map((s, i) => (
+            <div key={i} className="stat" data-reveal="zoom" style={d(i)}>
+              <div className="stat-num">
+                <Counter to={s.value} suffix={s.suffix} />
+              </div>
+              <div className="stat-label">{s.label}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* PROJECTS TEASER */}
       <section id="work" className="container section">
-        <div className="section-head row-between">
+        <div className="section-head row-between" data-reveal>
           <div>
             <span className="eyebrow">01 / Projects</span>
             <h2 className="h2">Projects I&apos;m proud of</h2>
@@ -61,59 +85,56 @@ export default function Home() {
         </div>
         <div className="teasers">
           {projects.slice(0, 3).map((p, i) => (
-            <Link key={i} href="/projects" className="card">
-              <div className="card-media">
-                <ImageSlot src={p.image} alt={p.title} label="Cover image" />
-              </div>
-              <div className="card-body">
-                <span className="muted-sm accent">{p.category} · {p.year}</span>
-                <div className="card-title">{p.title}</div>
-                <div className="muted-sm">{p.outcome}</div>
-              </div>
-            </Link>
+            <div key={i} data-reveal style={d(i)}>
+              <Tilt>
+                <Link href="/projects" className="card">
+                  <div className="card-media">
+                    <ImageSlot src={p.image} alt={p.title} label="Cover image" />
+                  </div>
+                  <div className="card-body">
+                    <span className="muted-sm accent">
+                      {p.category} · {p.year}
+                    </span>
+                    <div className="card-title">{p.title}</div>
+                    <div className="muted-sm">{p.outcome}</div>
+                  </div>
+                </Link>
+              </Tilt>
+            </div>
           ))}
         </div>
       </section>
 
-      {/* EXPERIENCE TEASER */}
+      {/* JOURNEY */}
       <section className="container section">
-        <div className="section-head row-between">
+        <div className="section-head row-between" data-reveal>
           <div>
             <span className="eyebrow">02 / Experience</span>
-            <h2 className="h2">Where I&apos;ve worked</h2>
+            <h2 className="h2">The journey so far</h2>
           </div>
           <Link href="/experience" className="btn btn-outline">
             Open the Experience tab →
           </Link>
         </div>
-        <div className="teasers">
-          {experience.slice(0, 3).map((e, i) => (
-            <Link key={i} href="/experience" className="card">
-              <div className="card-media short">
-                <ImageSlot src={e.images[0]?.src} alt={e.company} label="Workplace or project photo" />
-              </div>
-              <div className="card-body">
-                <span className={i === 0 ? "muted-sm accent" : "muted-sm"}>{e.dates}</span>
-                <div className="card-title">{e.company}</div>
-                <div className="muted-sm">{e.role}</div>
-              </div>
-            </Link>
-          ))}
-        </div>
+        <Timeline items={experience} />
       </section>
 
       {/* ABOUT */}
       <section id="about" className="container section about">
-        <div className="about-photo">
+        <div className="about-photo" data-reveal="left">
           <ImageSlot src={about.photo} alt={`Portrait of ${site.name}`} label="Your photo" />
         </div>
         <div className="about-text">
-          <span className="eyebrow">03 / About</span>
-          <h2 className="h2">A little about me</h2>
-          <p className="lead-sm">{about.bio}</p>
+          <span className="eyebrow" data-reveal>03 / About</span>
+          <h2 className="h2" data-reveal style={d(1)}>
+            A little about me
+          </h2>
+          <p className="lead-sm" data-reveal style={d(2)}>
+            {about.bio}
+          </p>
           <div className="tags">
             {about.skills.map((s, i) => (
-              <span key={i} className="tag tag-solid">
+              <span key={i} className="tag tag-solid" data-reveal="zoom" style={d(i % 8)}>
                 {s}
               </span>
             ))}
@@ -122,18 +143,20 @@ export default function Home() {
       </section>
 
       {/* CONTACT */}
-      <section id="contact" className="container section contact">
-        <span className="eyebrow">04 / Contact</span>
-        <h2 className="display display-md">
-          Let&apos;s work <span className="accent">together.</span>
-        </h2>
-        <CopyEmail email={site.email} />
-        <div className="row">
-          {site.socials.map((s, i) => (
-            <a key={i} href={s.href} target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-sm muted">
-              {s.label}
-            </a>
-          ))}
+      <section id="contact" className="container section">
+        <div className="contact-card" data-reveal="zoom">
+          <span className="eyebrow">04 / Contact</span>
+          <h2 className="display display-md">
+            Let&apos;s work <span className="accent shimmer">together.</span>
+          </h2>
+          <CopyEmail email={site.email} />
+          <div className="row">
+            {site.socials.map((s, i) => (
+              <a key={i} href={s.href} target="_blank" rel="noopener noreferrer" className="btn btn-outline btn-sm muted">
+                {s.label}
+              </a>
+            ))}
+          </div>
         </div>
       </section>
     </>

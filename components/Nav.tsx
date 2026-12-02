@@ -6,7 +6,7 @@ import { site } from "@/content/site";
 import ThemeToggle from "./ThemeToggle";
 
 const links = [
-  { label: "Work", href: "/#work" },
+  { label: "Projects", href: "/projects" },
   { label: "Experience", href: "/experience" },
   { label: "About", href: "/#about" },
   { label: "Contact", href: "/#contact" },
@@ -23,7 +23,7 @@ export default function Nav() {
         </Link>
         <nav aria-label="Primary" className="pill-nav">
           {links.map((l) => {
-            const active = l.href === "/experience" && pathname === "/experience";
+            const active = l.href.startsWith("/") && !l.href.includes("#") && pathname === l.href;
             return (
               <Link key={l.href} href={l.href} aria-current={active ? "page" : undefined} className={active ? "pill active" : "pill"}>
                 {l.label}

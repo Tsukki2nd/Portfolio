@@ -1,6 +1,8 @@
 import Link from "next/link";
 import ImageSlot from "@/components/ImageSlot";
 import CopyEmail from "@/components/CopyEmail";
+import NetworkBackground from "@/components/NetworkBackground";
+import Badge from "@/components/Badge";
 import { site, projects, experience, about } from "@/content/site";
 
 export default function Home() {
@@ -9,74 +11,67 @@ export default function Home() {
       <div id="top" />
 
       {/* HERO */}
-      <section className="container hero">
-        <div className="glow" aria-hidden="true" />
-        {site.available && (
-          <div className="status">
-            <span className="status-dot" />
-            {site.availableText}
-          </div>
-        )}
-        <h1 className="display">
-          {site.headlineStart} <span className="accent">{site.headlineHighlight}</span>
-        </h1>
-        <p className="lead">{site.intro}</p>
-        <div className="row">
-          <Link href="/#work" className="btn btn-accent btn-lg">
-            View work →
-          </Link>
-          <Link href="/#contact" className="btn btn-outline btn-lg">
-            Get in touch
-          </Link>
-        </div>
-        <div className="row stack">
-          <span className="eyebrow muted">Stack</span>
-          {site.stack.map((s, i) => (
-            <span key={i} className="tag">
-              {s}
-            </span>
-          ))}
-        </div>
-      </section>
-
-      {/* WORK */}
-      <section id="work" className="container section">
-        <div className="section-head">
-          <span className="eyebrow">01 / Selected work</span>
-          <h2 className="h2">Projects I&apos;m proud of</h2>
-        </div>
-        <div className="bento">
-          {projects.map((p, i) => {
-            const inner = (
-              <>
-                <div className="card-media">
-                  <ImageSlot src={p.image} alt={p.title} label="Cover image" />
-                </div>
-                <div className="card-body">
-                  <div className="card-title">{p.title}</div>
-                  <div className="muted-sm">{p.outcome}</div>
-                  {p.tags.length > 0 && (
-                    <div className="tags">
-                      {p.tags.map((t, j) => (
-                        <span key={j} className="tag tag-sm">
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </>
-            );
-            return p.href ? (
-              <a key={i} href={p.href} target="_blank" rel="noopener noreferrer" className="card">
-                {inner}
-              </a>
-            ) : (
-              <div key={i} className="card">
-                {inner}
+      <div className="hero-bleed">
+        <NetworkBackground />
+        <div className="hero-fade" aria-hidden="true" />
+        <section className="container hero">
+          <div className="hero-text">
+            {site.available && (
+              <div className="status">
+                <span className="status-dot" />
+                {site.availableText}
               </div>
-            );
-          })}
+            )}
+            <h1 className="display">
+              {site.headlineStart} <span className="accent">{site.headlineHighlight}</span>
+            </h1>
+            <p className="lead">{site.intro}</p>
+            <div className="row">
+              <Link href="/projects" className="btn btn-accent btn-lg">
+                View projects →
+              </Link>
+              <Link href="/#contact" className="btn btn-outline btn-lg">
+                Get in touch
+              </Link>
+            </div>
+            <div className="row stack">
+              <span className="eyebrow muted">Stack</span>
+              {site.stack.map((s, i) => (
+                <span key={i} className="tag">
+                  {s}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div id="badge-slot" className="badge-slot" />
+        </section>
+        <Badge name={site.name} title={site.title} city={site.city} email={site.email} photo={about.photo} available={site.available} />
+      </div>
+
+      {/* PROJECTS TEASER */}
+      <section id="work" className="container section">
+        <div className="section-head row-between">
+          <div>
+            <span className="eyebrow">01 / Projects</span>
+            <h2 className="h2">Projects I&apos;m proud of</h2>
+          </div>
+          <Link href="/projects" className="btn btn-outline">
+            See all projects →
+          </Link>
+        </div>
+        <div className="teasers">
+          {projects.slice(0, 3).map((p, i) => (
+            <Link key={i} href="/projects" className="card">
+              <div className="card-media">
+                <ImageSlot src={p.image} alt={p.title} label="Cover image" />
+              </div>
+              <div className="card-body">
+                <span className="muted-sm accent">{p.category} · {p.year}</span>
+                <div className="card-title">{p.title}</div>
+                <div className="muted-sm">{p.outcome}</div>
+              </div>
+            </Link>
+          ))}
         </div>
       </section>
 

@@ -53,3 +53,8 @@ Vercel project > Settings > Domains > add your domain and follow the DNS steps.
 - Images must be files inside `public/images/`. To use images from other websites
   you would first need to allow that domain in `next.config.mjs`.
 - Project cards link out only if you fill in `href` for that project.
+
+## Update: green network hero
+- Hero background: `components/NetworkBackground.tsx` (follows `--accent-ink` in `app/globals.css`).
+- ID badge: `components/Badge.tsx` (uses `about.photo` from `content/site.ts`).
+- All text and images are still edited in `content/site.ts`.

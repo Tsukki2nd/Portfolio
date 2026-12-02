@@ -9,7 +9,7 @@
 // ============================================================
 
 export type Img = {
-  src?: string;      // short description for screen readers
+  src?: string;      // e.g. "/images/office.jpg"
   alt?: string;      // short description for screen readers
   caption?: string;  // text shown under the image in Gallery view
 };
@@ -18,8 +18,10 @@ export type Project = {
   title: string;
   outcome: string;
   tags: string[];
+  category: string;  // groups the filter buttons on the Projects page, e.g. "Automation"
+  year: string;      // e.g. "2026"
   image?: string;    // e.g. "/images/project-one.jpg"
-  href?: string;     // link to the live site, repo or case study
+  href?: string;     // link to the live site, repo or case study (makes the whole card clickable)
 };
 
 export type ExperienceItem = {
@@ -59,36 +61,64 @@ export const site = {
   ],
 };
 
+// PROJECTS: copy one { ... } block to add a project. Delete a block to remove it.
+// The filter buttons on the Projects page are made from the "category" words you use.
+// The first 3 projects also appear on the home page.
 export const projects: Project[] = [
   {
-    title: "Leading our New Center's Construction",
-    outcome: "From office layout to setting up network infrastructure, I'm in charge",
-    tags: ["Project Management", " Network & Hardware Infrastructure Management"],
-    image: undefined,
-    href: undefined,
+    title: "Talkstation Class Hub",
+    outcome:
+      "A Chrome extension that scans the class schedule, verifies NAS video folders and sends counts to Google Sheets, with a progress bar and discrepancy warnings.",
+    tags: ["Chrome Extensions API", "Manifest V3", "Apps Script"],
+    category: "Automation",
+    year: "2026",
+    image: "/images/tshub.png",
   },
   {
-    title: "Browser Extention Tools",
-    outcome: "Solving everyday bottlenecks through smart automation.",
-    tags: ["JavaScript", "Manifest V3", "Chrome Extensions API", "Google Apps Script", "HTML/CSS"],
-  },
-/*
-  {
-    title: "[Project three]",
-    outcome: "[One-line outcome]",
-    tags: ["Web"],
+    title: "TS Launcher",
+    outcome:
+      "A companion extension for first-time setup, connection checks and update status of the local scanner, in one small popup.",
+    tags: ["JavaScript", "HTML/CSS", "Chrome Extensions API"],
+    category: "Automation",
+    year: "2026",
+    image: "/images/tslauncher.png",
   },
   {
-    title: "[Project four]",
-    outcome: "[One-line outcome]",
-    tags: ["Mobile"],
+    title: "New center buildout",
+    outcome:
+      "Led construction planning, office layout, and electrical and network plans for the new branch, then set up its IT infrastructure.",
+    tags: ["Project Management", "Network & Hardware"],
+    category: "Infrastructure",
+    year: "2025",
+    image: "/images/cons1.jpg",
   },
   {
-    title: "[Project five]",
-    outcome: "[One-line outcome]",
-    tags: ["Design"],
+    title: "Branch network and NAS backup",
+    outcome:
+      "Network infrastructure for the new branch plus a local NAS backup system with roles and file system auditing.",
+    tags: ["ipTIME NAS", "Access Control", "Auditing"],
+    category: "Infrastructure",
+    year: "2025",
+    image: "/images/cons2.jpg",
   },
-  */
+  {
+    title: "Housekeeping Aid",
+    outcome:
+      "A progression-based learning app with interactive mini-games and timed quizzes that unlock lessons as you advance.",
+    tags: ["Android SDK", "Java", "SQLite", "Firebase"],
+    category: "Web & App",
+    year: "2025",
+    // image: "/images/housekeeping.jpg",   <- remove the // and add your screenshot
+  },
+  {
+    title: "Aclan brand and social design",
+    outcome:
+      "Logos, tarpaulins, web UI/UX and SEO assets, plus the social media presence of all 12 company subsidiaries.",
+    tags: ["Figma", "Illustrator", "Canva"],
+    category: "Design",
+    year: "2024",
+    // image: "/images/aclan.jpg",
+  },
 ];
 
 export const experience: ExperienceItem[] = [

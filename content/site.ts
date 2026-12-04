@@ -66,8 +66,8 @@ export const site = {
 // The first 3 projects also appear on the home page.
 // The three numbers shown under the hero. Change the numbers and labels freely.
 export const stats = [
-  { value: 2, suffix: "", label: "Branches supported as the sole IT administrator" },
-  { value: 12, suffix: "", label: "Company brands handled for social and design" },
+  { value: 3, suffix: "", label: "Web and Application Projects" },
+  { value: 4, suffix: "", label: "Certificates and Webinars" },
   { value: 2, suffix: "", label: "Chrome extensions built to automate daily work" },
 ];
 
@@ -75,26 +75,44 @@ export const projects: Project[] = [
   {
     title: "Talkstation Class Hub",
     outcome:
-      "A Chrome extension that scans the class schedule, verifies NAS video folders and sends counts to Google Sheets, with a progress bar and discrepancy warnings.",
+      "A Chrome extension that scans the class schedule, verifies NAS video folders and sends counts to Google Sheets, with a progress bar and discrepancy warnings. This solves manual counting and checking of everyday videos.",
     tags: ["Chrome Extensions API", "Manifest V3", "Apps Script"],
     category: "Automation",
     year: "2026",
-    image: "/images/tshub.png",
+    image: "/images/tshub.png", 
   },
   {
-    title: "TS Launcher",
+    title: "TS Launcher Monitor",
     outcome:
-      "A companion extension for first-time setup, connection checks and update status of the local scanner, in one small popup.",
+      "A companion extension for first-time setup, connection checks and update status of the local scanner, in one small popup. It logs launcher activity and detects errors.",
     tags: ["JavaScript", "HTML/CSS", "Chrome Extensions API"],
     category: "Automation",
     year: "2026",
     image: "/images/tslauncher.png",
   },
   {
+    title: "Applicant Tracking System (ATS)",
+    outcome:
+      "This n8n workflow automates resume screening by archiving incoming PDF applications from IMAP to Google Drive, classifying roles via Gemini (ESL Teacher, IT Specialist, or HR Admin), scoring candidates against Google Docs job descriptions, sending Gmail confirmations, and logging evaluations to Google Sheets (with a fallback branch for unrecognized roles).",
+    tags: ["n8n", "Google Gemini", "AI Agent", "IMAP", "Google Workspace", "HR Automation"],
+    category: "Automation",
+    year: "2026",
+    image: "/images/n8n.png",
+  },
+  {
+    title: "Biometric Attendance Parser",
+    outcome:
+      "This n8n workflow automates monthly payroll attendance by parsing uploaded biometrics Excel logs (Attend. Logs), merging them with employee schedules from Google Sheets, classifying daily statuses (ATTENDED, ABSENT, ABNORMAL, REST DAY) along with late and early-out infractions, and exporting the compiled summary into a new Google Sheets report.",
+    tags: ["n8n", "Workflow Automation", "JavaScript", "Google Sheets API", "Data Parsing", "HR & Payroll Tech", "Biometrics Processing"],
+    category: "Automation",
+    year: "2026",
+    image: "/images/attendance.png",
+  },
+  {
     title: "New center buildout",
     outcome:
       "Led construction planning, office layout, and electrical and network plans for the new branch, then set up its IT infrastructure.",
-    tags: ["Project Management", "Network & Hardware"],
+    tags: ["Project Management", "Network & Hardware", "IT Infrastructure", "Capacity Planning"],
     category: "Infrastructure",
     year: "2025",
     image: "/images/cons1.jpg",
@@ -103,7 +121,7 @@ export const projects: Project[] = [
     title: "Branch network and NAS backup",
     outcome:
       "Network infrastructure for the new branch plus a local NAS backup system with roles and file system auditing.",
-    tags: ["ipTIME NAS", "Access Control", "Auditing"],
+    tags: ["SMB / Network Storage", "RBAC", "Network Architecture", "File System Auditing", "Disaster Recovery"],
     category: "Infrastructure",
     year: "2025",
     image: "/images/cons2.jpg",
@@ -162,7 +180,7 @@ export const experience: ExperienceItem[] = [
   },
   {
     company: "Housekeeping Aid",
-    role: "Web Developer and UI/UX Designer",
+    role: "App Developer and UI/UX Designer",
     dates: "July 2025 - October 2025",
     type: "Freelance",
     summary: "A progression-based learning module app featuring interactive mini-games and assessments required to unlock subsequent lessons.",
@@ -171,7 +189,7 @@ export const experience: ExperienceItem[] = [
       "Progression System",
       "Interactive Quizzes with timer"
     ],
-    tags: ["Android SDK", "Java", "XML", "SQLite", "Firebase"],
+    tags: ["Android SDK", "Java", "XML", "SQLite", "Android Studio", "Firebase"],
     images: [{ caption: "[Main image]" }, { caption: "[Image 2]" }],
   },
   {
